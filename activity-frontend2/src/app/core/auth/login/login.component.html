@@ -1,0 +1,69 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <div class="card-header">
+      <div class="logo-section">
+        <mat-icon class="logo-icon">event</mat-icon>
+        <h1>Activity Manager</h1>
+      </div>
+      <p>Sign in to access your account</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Username</mat-label>
+        <input matInput formControlName="username" placeholder="Enter your username">
+        <mat-icon matSuffix>person</mat-icon>
+        <mat-error *ngIf="loginForm.get('username')?.hasError('required')">
+          Username is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'" placeholder="Enter your password">
+        <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button" class="toggle-password">
+          <mat-icon>{{hidePassword ? 'visibility' : 'visibility_off'}}</mat-icon>
+        </button>
+        <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+          Password is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Login as</mat-label>
+        <mat-select formControlName="role">
+          <mat-option value="USER">
+            <mat-icon>person</mat-icon>
+            User (Participant)
+          </mat-option>
+          <mat-option value="ADMIN">
+            <mat-icon>admin_panel_settings</mat-icon>
+            Admin (Manager)
+          </mat-option>
+        </mat-select>
+        <mat-icon matSuffix>how_to_reg</mat-icon>
+        <mat-hint>Choose your role to access the appropriate dashboard</mat-hint>
+      </mat-form-field>
+
+      <div class="error-message" *ngIf="error">
+        <mat-icon>error</mat-icon>
+        <span>{{error}}</span>
+      </div>
+
+      <button mat-raised-button class="login-button" type="submit" [disabled]="!loginForm.valid || loading">
+        <span *ngIf="!loading">
+          <mat-icon>login</mat-icon>
+          Sign In
+        </span>
+        <span *ngIf="loading">
+          <mat-spinner diameter="20" style="display: inline-block; margin-right: 8px;"></mat-spinner>
+          Signing in...
+        </span>
+      </button>
+    </form>
+
+    <div class="signup-link">
+      <p>Don't have an account? <a (click)="goToSignup()" class="link-button">Sign Up</a></p>
+    </div>
+  </mat-card>
+</div>

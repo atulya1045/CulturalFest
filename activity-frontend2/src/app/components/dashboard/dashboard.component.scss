@@ -1,0 +1,243 @@
+// Dashboard Component Styles
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.welcome-section {
+  margin-bottom: 32px;
+  
+  .welcome-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 48px;
+    border-radius: 20px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+    
+    .welcome-title {
+      font-size: 48px;
+      font-weight: 700;
+      margin: 0 0 16px 0;
+      letter-spacing: -1px;
+    }
+    
+    .welcome-subtitle {
+      font-size: 20px;
+      opacity: 0.9;
+      margin: 0 0 32px 0;
+    }
+    
+    .quick-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      
+      .action-btn {
+        padding: 12px 24px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+      }
+    }
+  }
+}
+
+// Statistics Grid
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+  
+  .stat-card {
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: none;
+    
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    }
+    
+    mat-card-content {
+      padding: 24px;
+      
+      .stat-content {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        
+        .stat-icon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 60px;
+          height: 60px;
+          border-radius: 16px;
+          background: rgba(102, 126, 234, 0.1);
+          
+          mat-icon {
+            font-size: 32px;
+            width: 32px;
+            height: 32px;
+          }
+        }
+        
+        .stat-info {
+          .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0 0 4px 0;
+            color: #1e293b;
+          }
+          
+          .stat-label {
+            font-size: 16px;
+            color: #64748b;
+            margin: 0;
+            font-weight: 500;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Recent Activities
+.recent-section {
+  .recent-card {
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: none;
+    
+    mat-card-header {
+      padding: 24px 24px 0 24px;
+      
+      mat-card-title {
+        font-size: 24px;
+        font-weight: 600;
+        color: #1e293b;
+      }
+      
+      mat-card-subtitle {
+        font-size: 16px;
+        color: #64748b;
+        margin-top: 4px;
+      }
+    }
+    
+    mat-card-content {
+      padding: 24px;
+      
+      .activity-list {
+        .activity-item {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          padding: 16px 0;
+          border-bottom: 1px solid #e2e8f0;
+          
+          &:last-child {
+            border-bottom: none;
+          }
+          
+          .activity-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            
+            mat-icon {
+              font-size: 24px;
+              width: 24px;
+              height: 24px;
+            }
+          }
+          
+          .activity-details {
+            flex: 1;
+            
+            .activity-name {
+              font-size: 16px;
+              font-weight: 600;
+              margin: 0 0 4px 0;
+              color: #1e293b;
+            }
+            
+            .activity-date {
+              font-size: 14px;
+              color: #64748b;
+              margin: 0;
+            }
+          }
+          
+          .activity-status {
+            .status-chip {
+              font-size: 12px;
+              font-weight: 600;
+              color: white;
+              border-radius: 20px;
+              padding: 6px 12px;
+            }
+          }
+        }
+      }
+    }
+    
+    mat-card-actions {
+      padding: 0 24px 24px 24px;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 16px;
+  }
+  
+  .welcome-card {
+    padding: 32px 24px !important;
+    
+    .welcome-title {
+      font-size: 36px !important;
+    }
+    
+    .welcome-subtitle {
+      font-size: 18px !important;
+    }
+    
+    .quick-actions {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-card {
+    padding: 24px 16px !important;
+    
+    .welcome-title {
+      font-size: 28px !important;
+    }
+  }
+}

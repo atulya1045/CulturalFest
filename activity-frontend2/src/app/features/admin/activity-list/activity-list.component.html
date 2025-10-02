@@ -1,0 +1,176 @@
+<app-admin-layout>
+  <div class="activity-list-container">
+  <!-- Header Section -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="title-section">
+        <h1 class="page-title">Activities</h1>
+        <p class="page-subtitle">Manage and organize your events</p>
+      </div>
+      <div class="header-actions">
+        <button mat-raised-button color="primary" class="create-btn" (click)="openCreateDialog()">
+          <mat-icon>add</mat-icon>
+          Create Activity
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search and Filter Section -->
+  <div class="search-filter-section">
+    <mat-card class="search-card">
+      <mat-card-content>
+        <div class="search-controls">
+          <mat-form-field class="search-field" appearance="outline">
+            <mat-label>Search activities...</mat-label>
+            <input matInput [(ngModel)]="searchTerm" (input)="onSearch()" placeholder="Search by name, location, or description">
+            <mat-icon matSuffix>search</mat-icon>
+          </mat-form-field>
+          
+          <mat-form-field class="filter-field" appearance="outline">
+            <mat-label>Status</mat-label>
+            <mat-select [(value)]="selectedStatus" (selectionChange)="onFilterChange()">
+              <mat-option value="">All Status</mat-option>
+              <mat-option value="upcoming">Upcoming</mat-option>
+              <mat-option value="ongoing">Ongoing</mat-option>
+              <mat-option value="completed">Completed</mat-option>
+              <mat-option value="cancelled">Cancelled</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field class="filter-field" appearance="outline">
+            <mat-label>Date Range</mat-label>
+            <mat-select [(value)]="selectedDateRange" (selectionChange)="onFilterChange()">
+              <mat-option value="">All Dates</mat-option>
+              <mat-option value="today">Today</mat-option>
+              <mat-option value="week">This Week</mat-option>
+              <mat-option value="month">This Month</mat-option>
+              <mat-option value="upcoming">Upcoming</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <button mat-icon-button class="refresh-btn" (click)="refreshData()" matTooltip="Refresh">
+            <mat-icon>refresh</mat-icon>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Activities Grid -->
+  <div class="activities-grid" *ngIf="!isLoading; else loadingTemplate">
+    <mat-card class="activity-card" *ngFor="let activity of filteredActivities; trackBy: trackByActivityId">
+      <div class="card-header">
+        <div class="activity-status">
+          <mat-chip [class]="'status-' + activity.status.toLowerCase()">
+            {{ activity.status }}
+          </mat-chip>
+        </div>
+        <div class="card-actions">
+          <button mat-icon-button [matMenuTriggerFor]="activityMenu">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #activityMenu="matMenu">
+            <button mat-menu-item (click)="editActivity(activity)">
+              <mat-icon>edit</mat-icon>
+              <span>Edit</span>
+            </button>
+            <button mat-menu-item (click)="viewActivity(activity)">
+              <mat-icon>visibility</mat-icon>
+              <span>View Details</span>
+            </button>
+            <button mat-menu-item (click)="duplicateActivity(activity)">
+              <mat-icon>content_copy</mat-icon>
+              <span>Duplicate</span>
+            </button>
+            <mat-divider></mat-divider>
+            <button mat-menu-item (click)="deleteActivity(activity)" class="delete-action">
+              <mat-icon>delete</mat-icon>
+              <span>Delete</span>
+            </button>
+          </mat-menu>
+        </div>
+      </div>
+
+      <mat-card-content class="card-content">
+        <div class="activity-icon">
+          <mat-icon [style.color]="activity.iconColor">{{ activity.icon }}</mat-icon>
+        </div>
+        
+        <h3 class="activity-title">{{ activity.name }}</h3>
+        <p class="activity-description">{{ activity.description }}</p>
+        
+        <div class="activity-details">
+          <div class="detail-item">
+            <mat-icon class="detail-icon">event</mat-icon>
+            <span class="detail-text">{{ activity.date | date:'MMM dd, yyyy' }}</span>
+          </div>
+          <div class="detail-item">
+            <mat-icon class="detail-icon">schedule</mat-icon>
+            <span class="detail-text">{{ activity.time }}</span>
+          </div>
+          <div class="detail-item">
+            <mat-icon class="detail-icon">location_on</mat-icon>
+            <span class="detail-text">{{ activity.location }}</span>
+          </div>
+          <div class="detail-item">
+            <mat-icon class="detail-icon">people</mat-icon>
+            <span class="detail-text">{{ activity.participantCount }}/{{ activity.maxParticipants }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions class="card-footer">
+        <button mat-button color="primary" (click)="viewActivity(activity)">
+          View Details
+        </button>
+        <button mat-button (click)="editActivity(activity)">
+          Edit
+        </button>
+        <div class="spacer"></div>
+        <mat-progress-bar 
+          mode="determinate" 
+          [value]="getParticipationPercentage(activity)"
+          class="participation-bar">
+        </mat-progress-bar>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="filteredActivities.length === 0 && !isLoading">
+    <div class="empty-content">
+      <mat-icon class="empty-icon">event_busy</mat-icon>
+      <h2 class="empty-title">No Activities Found</h2>
+      <p class="empty-message">
+        {{ searchTerm || selectedStatus || selectedDateRange ? 
+           'No activities match your current filters. Try adjusting your search criteria.' : 
+           'Get started by creating your first activity.' }}
+      </p>
+      <button mat-raised-button color="primary" (click)="openCreateDialog()" *ngIf="!searchTerm && !selectedStatus && !selectedDateRange">
+        <mat-icon>add</mat-icon>
+        Create Your First Activity
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Template -->
+  <ng-template #loadingTemplate>
+    <div class="loading-container">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p class="loading-text">Loading activities...</p>
+    </div>
+  </ng-template>
+
+  <!-- Pagination -->
+  <div class="pagination-container" *ngIf="filteredActivities.length > 0">
+    <mat-paginator 
+      [length]="totalActivities"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="[10, 25, 50, 100]"
+      (page)="onPageChange($event)"
+      showFirstLastButtons>
+    </mat-paginator>
+  </div>
+  </div>
+</app-admin-layout>

@@ -1,0 +1,32 @@
+<div class="delete-confirmation-dialog">
+  <div class="dialog-icon">
+    <mat-icon class="warning-icon">warning</mat-icon>
+  </div>
+  
+  <h2 mat-dialog-title>Delete Activity</h2>
+  
+  <mat-dialog-content>
+    <p class="confirmation-message">
+      Are you sure you want to delete <strong>"{{ data.activity.name }}"</strong>?
+    </p>
+    <p class="warning-text">
+      This action cannot be undone. All associated data will be permanently removed.
+    </p>
+    
+    <div class="activity-summary" *ngIf="data.activity.participantCount > 0">
+      <mat-icon class="info-icon">info</mat-icon>
+      <span>This activity has <strong>{{ data.activity.participantCount }} registered participants</strong></span>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button mat-raised-button color="warn" (click)="onConfirm()" [disabled]="deleting">
+      <span *ngIf="!deleting">Delete Activity</span>
+      <span *ngIf="deleting">
+        <mat-spinner diameter="20" style="display: inline-block; margin-right: 8px;"></mat-spinner>
+        Deleting...
+      </span>
+    </button>
+  </mat-dialog-actions>
+</div>

@@ -1,0 +1,87 @@
+<div class="user-dashboard">
+  <div class="dashboard-header">
+    <div class="header-content">
+      <h1>User Dashboard</h1>
+      <p>Manage your activities and profile</p>
+    </div>
+    <button mat-raised-button color="warn" class="logout-button" (click)="logout()">
+      Logout
+    </button>
+  </div>
+
+  <mat-tab-group>
+    <!-- View Activities Tab -->
+    <mat-tab label="View Activities">
+      <div class="activities-container">
+        <div *ngIf="loading" class="loading-container">
+          <mat-spinner diameter="40"></mat-spinner>
+          <p>Loading activities...</p>
+        </div>
+
+        <div *ngIf="error" class="error-container">
+          <p>{{ error }}</p>
+          <button mat-raised-button color="primary" (click)="loadActivities()">
+            Retry
+          </button>
+        </div>
+
+        <div *ngIf="!loading && !error" class="activities-grid">
+          <mat-card *ngFor="let activity of activities" class="activity-card">
+            <mat-card-header>
+              <mat-card-title>{{ activity.name }}</mat-card-title>
+              <mat-card-subtitle *ngIf="activity.event">{{ activity.event.name }}</mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-content>
+              <p class="description">{{ activity.description }}</p>
+              
+              <div class="details">
+                <p *ngIf="activity.venue">
+                  <span>{{ activity.venue.name }} - {{ activity.venue.location }}</span>
+                </p>
+                <p *ngIf="activity.judge">
+                  <span>Judge: {{ activity.judge.name }}</span>
+                </p>
+              </div>
+            </mat-card-content>
+
+            <mat-card-actions>
+              <button mat-raised-button color="primary" (click)="viewActivityDetails(activity)">
+                View Details
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        </div>
+      </div>
+    </mat-tab>
+
+    <!-- My Profile Tab -->
+    <mat-tab label="My Profile">
+      <div class="profile-section">
+        <h2>Profile Information</h2>
+        
+        <div class="profile-info">
+          <div class="info-item">
+            <h3>Name</h3>
+            <p>{{ userProfile.name || 'Not available' }}</p>
+          </div>
+          
+          <div class="info-item">
+            <h3>Email</h3>
+            <p>{{ userProfile.email || 'Not available' }}</p>
+          </div>
+          
+          <div class="info-item">
+            <h3>Role</h3>
+            <p>{{ userProfile.role || 'Not available' }}</p>
+          </div>
+
+          <div class="info-item">
+            <h3>College</h3>
+            <p>{{ userProfile.collegeName || 'Not available' }}</p>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div> 

@@ -1,0 +1,111 @@
+<app-admin-layout>
+  <div class="dashboard-container">
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+      <div class="welcome-card">
+        <h1 class="welcome-title">Admin Dashboard</h1>
+        <p class="welcome-subtitle">Manage your events and activities with ease</p>
+        <div class="quick-actions">
+          <button mat-raised-button color="primary" class="action-btn" (click)="openCreateDialog()">
+            <mat-icon>add</mat-icon>
+            Create Activity
+          </button>
+          <button mat-raised-button color="accent" class="action-btn" (click)="navigateToActivities()">
+            <mat-icon>list</mat-icon>
+            View All Activities
+          </button>
+        </div>
+      </div>
+    </div>
+
+  <!-- Statistics Cards -->
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-icon">
+            <mat-icon color="primary">event_note</mat-icon>
+          </div>
+          <div class="stat-info">
+            <h3 class="stat-number">24</h3>
+            <p class="stat-label">Total Activities</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-icon">
+            <mat-icon color="accent">people</mat-icon>
+          </div>
+          <div class="stat-info">
+            <h3 class="stat-number">156</h3>
+            <p class="stat-label">Participants</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-icon">
+            <mat-icon color="warn">location_on</mat-icon>
+          </div>
+          <div class="stat-info">
+            <h3 class="stat-number">8</h3>
+            <p class="stat-label">Venues</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-icon">
+            <mat-icon style="color: #4CAF50;">check_circle</mat-icon>
+          </div>
+          <div class="stat-info">
+            <h3 class="stat-number">18</h3>
+            <p class="stat-label">Completed</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Recent Activities -->
+  <div class="recent-section">
+    <mat-card class="recent-card">
+      <mat-card-header>
+        <mat-card-title>Recent Activities</mat-card-title>
+        <mat-card-subtitle>Latest activity updates</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="activity-list">
+          <div class="activity-item" *ngFor="let activity of recentActivities">
+            <div class="activity-icon">
+              <mat-icon [style.color]="activity.color">{{ activity.icon }}</mat-icon>
+            </div>
+            <div class="activity-details">
+              <h4 class="activity-name">{{ activity.name }}</h4>
+              <p class="activity-date">{{ activity.date }}</p>
+            </div>
+            <div class="activity-status">
+              <mat-chip [style.background-color]="activity.statusColor" class="status-chip">
+                {{ activity.status }}
+              </mat-chip>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-button color="primary">View All Activities</button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+  </div>
+</app-admin-layout>

@@ -1,0 +1,118 @@
+.delete-confirmation-dialog {
+  min-width: 400px;
+  max-width: 500px;
+  text-align: center;
+  padding: 20px;
+
+  .dialog-icon {
+    margin-bottom: 20px;
+
+    .warning-icon {
+      font-size: 64px;
+      width: 64px;
+      height: 64px;
+      color: #f59e0b;
+      background: #fef3c7;
+      border-radius: 50%;
+      padding: 16px;
+    }
+  }
+
+  h2 {
+    margin: 0 0 20px 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  .confirmation-message {
+    font-size: 16px;
+    color: #475569;
+    margin: 0 0 12px 0;
+    line-height: 1.5;
+
+    strong {
+      color: #1e293b;
+      font-weight: 600;
+    }
+  }
+
+  .warning-text {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0 0 20px 0;
+    line-height: 1.4;
+  }
+
+  .activity-summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #fef3c7;
+    border: 1px solid #fbbf24;
+    border-radius: 8px;
+    margin-bottom: 20px;
+
+    .info-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      color: #d97706;
+    }
+
+    span {
+      font-size: 14px;
+      color: #92400e;
+
+      strong {
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+mat-dialog-actions {
+  padding: 20px 0 0 0;
+  margin: 0;
+  justify-content: center;
+  gap: 12px;
+
+  button {
+    min-width: 120px;
+    font-weight: 500;
+
+    &[color="warn"] {
+      background: #dc2626;
+      color: white;
+
+      &:hover:not([disabled]) {
+        background: #b91c1c;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+      }
+
+      &[disabled] {
+        background: #e5e7eb;
+        color: #9ca3af;
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 480px) {
+  .delete-confirmation-dialog {
+    min-width: 90vw;
+    padding: 16px;
+  }
+
+  mat-dialog-actions {
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
+  }
+}

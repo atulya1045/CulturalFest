@@ -1,0 +1,153 @@
+<div class="signup-container">
+  <mat-card class="signup-card">
+    <div class="card-header">
+      <div class="logo-section">
+        <mat-icon class="logo-icon">event</mat-icon>
+        <h1>Activity Manager</h1>
+      </div>
+      <p>Create your account to get started</p>
+    </div>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+      <!-- Personal Information -->
+      <div class="form-row">
+        <mat-form-field class="half-width" appearance="outline">
+          <mat-label>First Name</mat-label>
+          <input matInput formControlName="firstName" placeholder="Enter your first name">
+          <mat-icon matSuffix>person</mat-icon>
+          <mat-error *ngIf="signupForm.get('firstName')?.hasError('required')">
+            First name is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="half-width" appearance="outline">
+          <mat-label>Last Name</mat-label>
+          <input matInput formControlName="lastName" placeholder="Enter your last name">
+          <mat-icon matSuffix>person</mat-icon>
+          <mat-error *ngIf="signupForm.get('lastName')?.hasError('required')">
+            Last name is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Contact Information -->
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Email Address</mat-label>
+        <input matInput formControlName="email" type="email" placeholder="your.email@example.com">
+        <mat-icon matSuffix>email</mat-icon>
+        <mat-hint>We'll use this for activity notifications</mat-hint>
+        <mat-error *ngIf="signupForm.get('email')?.hasError('required')">
+          Email is required
+        </mat-error>
+        <mat-error *ngIf="signupForm.get('email')?.hasError('email')">
+          Please enter a valid email address
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Phone Number</mat-label>
+        <input matInput formControlName="phone" type="tel" placeholder="+1 (555) 123-4567">
+        <mat-icon matSuffix>phone</mat-icon>
+        <mat-hint>For emergency contact during activities</mat-hint>
+        <mat-error *ngIf="signupForm.get('phone')?.hasError('required')">
+          Phone number is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Additional Details -->
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Date of Birth</mat-label>
+        <input matInput formControlName="dateOfBirth" [matDatepicker]="picker" placeholder="MM/DD/YYYY">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-hint>Required for age-restricted activities</mat-hint>
+        <mat-error *ngIf="signupForm.get('dateOfBirth')?.hasError('required')">
+          Date of birth is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Emergency Contact -->
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Emergency Contact Name</mat-label>
+        <input matInput formControlName="emergencyContactName" placeholder="Full name of emergency contact">
+        <mat-icon matSuffix>contact_emergency</mat-icon>
+        <mat-error *ngIf="signupForm.get('emergencyContactName')?.hasError('required')">
+          Emergency contact name is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Emergency Contact Phone</mat-label>
+        <input matInput formControlName="emergencyContactPhone" type="tel" placeholder="+1 (555) 987-6543">
+        <mat-icon matSuffix>contact_phone</mat-icon>
+        <mat-error *ngIf="signupForm.get('emergencyContactPhone')?.hasError('required')">
+          Emergency contact phone is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Account Details -->
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Username</mat-label>
+        <input matInput formControlName="username" placeholder="Choose a unique username">
+        <mat-icon matSuffix>account_circle</mat-icon>
+        <mat-error *ngIf="signupForm.get('username')?.hasError('required')">
+          Username is required
+        </mat-error>
+        <mat-error *ngIf="signupForm.get('username')?.hasError('minlength')">
+          Username must be at least 3 characters
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput formControlName="password" type="password" placeholder="Enter your password">
+        <mat-icon matSuffix>lock</mat-icon>
+        <mat-error *ngIf="signupForm.get('password')?.hasError('required')">
+          Password is required
+        </mat-error>
+        <mat-error *ngIf="signupForm.get('password')?.hasError('minlength')">
+          Password must be at least 6 characters
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Confirm Password</mat-label>
+        <input matInput formControlName="confirmPassword" type="password" placeholder="Confirm your password">
+        <mat-icon matSuffix>lock</mat-icon>
+        <mat-error *ngIf="signupForm.get('confirmPassword')?.hasError('required')">
+          Please confirm your password
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Account Type</mat-label>
+        <mat-select formControlName="role">
+          <mat-option value="USER">
+            <mat-icon>person</mat-icon>
+            User (Participant)
+          </mat-option>
+          <mat-option value="ADMIN">
+            <mat-icon>admin_panel_settings</mat-icon>
+            Admin (Manager)
+          </mat-option>
+        </mat-select>
+        <mat-icon matSuffix>assignment_ind</mat-icon>
+      </mat-form-field>
+
+      <button 
+        mat-raised-button 
+        color="primary" 
+        type="submit" 
+        class="signup-button"
+        [disabled]="loading || !signupForm.valid">
+        <mat-icon>person_add</mat-icon>
+        <span *ngIf="!loading">Create Account</span>
+        <span *ngIf="loading">Creating Account...</span>
+      </button>
+    </form>
+
+    <div class="login-link">
+      <p>Already have an account? <a (click)="goToLogin()" class="link-button">Sign In</a></p>
+    </div>
+  </mat-card>
+</div>

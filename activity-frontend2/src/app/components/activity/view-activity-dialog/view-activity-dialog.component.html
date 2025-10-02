@@ -1,0 +1,123 @@
+<div class="view-activity-dialog">
+  <div class="dialog-header">
+    <div class="activity-icon-large">
+      <mat-icon [style.color]="data.activity.iconColor">{{ data.activity.icon }}</mat-icon>
+    </div>
+    <div class="header-info">
+      <h2 mat-dialog-title>{{ data.activity.name }}</h2>
+      <mat-chip [class]="'status-' + data.activity.status.toLowerCase()">
+        {{ data.activity.status | titlecase }}
+      </mat-chip>
+    </div>
+    <button mat-icon-button mat-dialog-close class="close-button">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  
+  <mat-dialog-content class="dialog-content">
+    <div class="activity-details">
+      <!-- Description -->
+      <div class="detail-section">
+        <h3 class="section-title">
+          <mat-icon>description</mat-icon>
+          Description
+        </h3>
+        <p class="description-text">{{ data.activity.description }}</p>
+      </div>
+
+      <!-- Event Details -->
+      <div class="detail-section">
+        <h3 class="section-title">
+          <mat-icon>event</mat-icon>
+          Event Details
+        </h3>
+        <div class="details-grid">
+          <div class="detail-item">
+            <mat-icon class="detail-icon">calendar_today</mat-icon>
+            <div class="detail-content">
+              <span class="detail-label">Date</span>
+              <span class="detail-value">{{ data.activity.date | date:'fullDate' }}</span>
+            </div>
+          </div>
+          
+          <div class="detail-item">
+            <mat-icon class="detail-icon">schedule</mat-icon>
+            <div class="detail-content">
+              <span class="detail-label">Time</span>
+              <span class="detail-value">{{ data.activity.time }}</span>
+            </div>
+          </div>
+          
+          <div class="detail-item">
+            <mat-icon class="detail-icon">location_on</mat-icon>
+            <div class="detail-content">
+              <span class="detail-label">Location</span>
+              <span class="detail-value">{{ data.activity.location }}</span>
+            </div>
+          </div>
+          
+          <div class="detail-item">
+            <mat-icon class="detail-icon">people</mat-icon>
+            <div class="detail-content">
+              <span class="detail-label">Participants</span>
+              <span class="detail-value">{{ data.activity.participantCount }} / {{ data.activity.maxParticipants }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Participation Progress -->
+      <div class="detail-section">
+        <h3 class="section-title">
+          <mat-icon>trending_up</mat-icon>
+          Participation Progress
+        </h3>
+        <div class="progress-container">
+          <div class="progress-info">
+            <span class="progress-label">{{ getParticipationPercentage() }}% Full</span>
+            <span class="progress-count">{{ data.activity.participantCount }} registered</span>
+          </div>
+          <mat-progress-bar 
+            mode="determinate" 
+            [value]="getParticipationPercentage()"
+            class="participation-progress">
+          </mat-progress-bar>
+        </div>
+      </div>
+
+      <!-- Activity Metadata -->
+      <div class="detail-section">
+        <h3 class="section-title">
+          <mat-icon>info</mat-icon>
+          Activity Information
+        </h3>
+        <div class="metadata-grid">
+          <div class="metadata-item">
+            <span class="metadata-label">Created</span>
+            <span class="metadata-value">{{ data.activity.createdAt | date:'medium' }}</span>
+          </div>
+          <div class="metadata-item">
+            <span class="metadata-label">Last Updated</span>
+            <span class="metadata-value">{{ data.activity.updatedAt | date:'medium' }}</span>
+          </div>
+          <div class="metadata-item">
+            <span class="metadata-label">Activity ID</span>
+            <span class="metadata-value">#{{ data.activity.id }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-button (click)="onClose()">Close</button>
+    <button mat-button color="primary" (click)="onEdit()" *ngIf="data.isAdmin">
+      <mat-icon>edit</mat-icon>
+      Edit Activity
+    </button>
+    <button mat-button color="warn" (click)="onDelete()" *ngIf="data.isAdmin">
+      <mat-icon>delete</mat-icon>
+      Delete
+    </button>
+  </mat-dialog-actions>
+</div>

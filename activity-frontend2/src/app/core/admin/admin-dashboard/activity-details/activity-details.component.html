@@ -1,0 +1,90 @@
+<div class="activity-details-container">
+  <mat-card class="mat-elevation-z4">
+    <mat-card-header>
+      <mat-card-title>Activity Details</mat-card-title>
+      <mat-card-subtitle>View and manage activity information</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div *ngIf="loading" class="loading-spinner">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+
+      <div *ngIf="error" class="error-message">
+        <span>{{ error }}</span>
+      </div>
+
+      <div *ngIf="activity && !loading" class="activity-info">
+        <div class="info-section">
+          <h3>Basic Information</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <strong>Name:</strong>
+              <span>{{ activity.name }}</span>
+            </div>
+            <div class="info-item">
+              <strong>Description:</strong>
+              <span>{{ activity.description }}</span>
+            </div>
+            <div class="info-item">
+              <strong>Activity ID:</strong>
+              <span>{{ activity.activityId }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <h3>Event Information</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <strong>Event Name:</strong>
+              <span>{{ activity.event?.name || 'N/A' }}</span>
+            </div>
+            <div class="info-item">
+              <strong>Event ID:</strong>
+              <span>{{ activity.event?.eventId || 'N/A' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-section" *ngIf="activity.venue">
+          <h3>Venue Information</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <strong>Venue Name:</strong>
+              <span>{{ activity.venue?.name || 'Not assigned' }}</span>
+            </div>
+            <div class="info-item">
+              <strong>Location:</strong>
+              <span>{{ activity.venue?.location || 'Not specified' }}</span>
+            </div>
+            <div class="info-item">
+              <strong>Venue ID:</strong>
+              <span>{{ activity.venue?.venueId || 'N/A' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-section" *ngIf="activity.judge">
+          <h3>Judge Information</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <strong>Judge Name:</strong>
+              <span>{{ activity.judge?.name || 'Not assigned' }}</span>
+            </div>
+            <div class="info-item">
+              <strong>Judge ID:</strong>
+              <span>{{ activity.judge?.judgeId || 'N/A' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-button (click)="goBack()">Back</button>
+      <button mat-raised-button color="primary" (click)="editActivity()" *ngIf="activity">Edit</button>
+      <button mat-raised-button color="warn" (click)="deleteActivity()" *ngIf="activity">Delete</button>
+    </mat-card-actions>
+  </mat-card>
+</div> 

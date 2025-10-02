@@ -1,0 +1,220 @@
+<div class="user-dashboard-container">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div class="header-content">
+      <div class="nav-actions">
+        <span class="user-info">Welcome, {{ getCurrentUsername() }}</span>
+        <button mat-icon-button routerLink="/debug" matTooltip="Debug Tools">
+          <mat-icon>bug_report</mat-icon>
+        </button>
+        <button mat-icon-button routerLink="/user/profile" matTooltip="Notifications & Profile">
+          <mat-icon matBadge="3" matBadgeColor="warn" matBadgeSize="small">notifications</mat-icon>
+        </button>
+      </div>
+    </div>
+
+  <!-- Quick Stats -->
+  <div class="stats-section">
+    <div class="stats-grid">
+      <mat-card class="stat-card enrolled">
+        <mat-card-content>
+          <div class="stat-content">
+            <div class="stat-icon">
+              <mat-icon>event_available</mat-icon>
+            </div>
+            <div class="stat-info">
+              <h3 class="stat-number">{{ enrolledActivities.length }}</h3>
+              <p class="stat-label">Enrolled Activities</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card available">
+        <mat-card-content>
+          <div class="stat-content">
+            <div class="stat-icon">
+              <mat-icon>event</mat-icon>
+            </div>
+            <div class="stat-info">
+              <h3 class="stat-number">{{ activities.length }}</h3>
+              <p class="stat-label">Available Activities</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card upcoming">
+        <mat-card-content>
+          <div class="stat-content">
+            <div class="stat-icon">
+              <mat-icon>schedule</mat-icon>
+            </div>
+            <div class="stat-info">
+              <h3 class="stat-number">{{ getUpcomingCount() }}</h3>
+              <p class="stat-label">Upcoming Events</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Available Activities -->
+  <div class="activities-section">
+    <div class="section-header">
+      <h2 class="section-title">Available Activities</h2>
+      <div class="search-filter">
+        <mat-form-field class="search-field" appearance="outline">
+          <mat-label>Search activities...</mat-label>
+          <input matInput [(ngModel)]="searchTerm" (input)="filterActivities()" placeholder="Search by name or location">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+        
+        <mat-form-field class="filter-field" appearance="outline">
+          <mat-label>Filter by Status</mat-label>
+          <mat-select [(value)]="selectedStatus" (selectionChange)="filterActivities()">
+            <mat-option value="">All Status</mat-option>
+            <mat-option value="upcoming">Upcoming</mat-option>
+            <mat-option value="ongoing">Ongoing</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <!-- Activities Grid -->
+    <div class="activities-grid" *ngIf="!isLoading; else loadingTemplate">
+      <mat-card class="activity-card" *ngFor="let activity of filteredActivities; trackBy: trackByActivityId">
+        <div class="card-header">
+          <div class="activity-icon">
+            <mat-icon [style.color]="activity.iconColor">{{ activity.icon }}</mat-icon>
+          </div>
+          <div class="activity-status">
+            <mat-chip [class]="'status-' + activity.status.toLowerCase()">
+              {{ activity.status | titlecase }}
+            </mat-chip>
+          </div>
+        </div>
+
+        <mat-card-content class="card-content">
+          <h3 class="activity-title">{{ activity.name }}</h3>
+          <p class="activity-description">{{ activity.description }}</p>
+          
+          <div class="activity-details">
+            <div class="detail-item">
+              <mat-icon class="detail-icon">event</mat-icon>
+              <span class="detail-text">{{ activity.date | date:'MMM dd, yyyy' }}</span>
+            </div>
+            <div class="detail-item">
+              <mat-icon class="detail-icon">schedule</mat-icon>
+              <span class="detail-text">{{ activity.time }}</span>
+            </div>
+            <div class="detail-item">
+              <mat-icon class="detail-icon">location_on</mat-icon>
+              <span class="detail-text">{{ activity.location }}</span>
+            </div>
+            <div class="detail-item">
+              <mat-icon class="detail-icon">people</mat-icon>
+              <span class="detail-text">{{ activity.participantCount }}/{{ activity.maxParticipants }} enrolled</span>
+            </div>
+          </div>
+
+          <!-- Enrollment Progress -->
+          <div class="enrollment-progress">
+            <div class="progress-info">
+              <span class="progress-label">{{ getEnrollmentPercentage(activity) }}% Full</span>
+              <span class="spots-left">{{ activity.maxParticipants - activity.participantCount }} spots left</span>
+            </div>
+            <mat-progress-bar 
+              mode="determinate" 
+              [value]="getEnrollmentPercentage(activity)"
+              [class]="getProgressBarClass(activity)">
+            </mat-progress-bar>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="card-actions" style="display: flex; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #e5e7eb;">
+            <button mat-stroked-button color="primary" (click)="viewActivityDetails(activity)" style="flex: 1;">
+              <mat-icon>visibility</mat-icon>
+              View Details
+            </button>
+            
+            <button 
+              mat-raised-button 
+              [color]="isEnrolled(activity) ? 'warn' : 'primary'"
+              (click)="toggleEnrollment(activity)"
+              [disabled]="activity.status === 'completed' || activity.status === 'cancelled' || (!isEnrolled(activity) && activity.participantCount >= activity.maxParticipants)"
+              class="enroll-button"
+              style="flex: 1; background: #10b981; color: white;">
+              <mat-icon>{{ isEnrolled(activity) ? 'cancel' : 'add' }}</mat-icon>
+              <span *ngIf="activity.status === 'completed'">Completed</span>
+              <span *ngIf="activity.status === 'cancelled'">Cancelled</span>
+              <span *ngIf="activity.status !== 'completed' && activity.status !== 'cancelled'">
+                {{ isEnrolled(activity) ? 'Unenroll' : 'Enroll' }}
+              </span>
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="filteredActivities.length === 0 && !isLoading">
+      <div class="empty-content">
+        <mat-icon class="empty-icon">event_busy</mat-icon>
+        <h2 class="empty-title">No Activities Found</h2>
+        <p class="empty-message">
+          {{ searchTerm || selectedStatus ? 
+             'No activities match your current filters. Try adjusting your search criteria.' : 
+             'No activities are currently available. Get started by creating sample data.' }}
+        </p>
+        <div class="empty-actions" *ngIf="!searchTerm && !selectedStatus">
+          <button mat-raised-button color="primary" (click)="createSampleData()" [disabled]="isLoading">
+            <mat-icon>add</mat-icon>
+            Create Sample Data
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Template -->
+    <ng-template #loadingTemplate>
+      <div class="loading-container">
+        <mat-spinner diameter="50"></mat-spinner>
+        <p class="loading-text">Loading activities...</p>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- My Enrolled Activities -->
+  <div class="enrolled-section" *ngIf="enrolledActivities.length > 0">
+    <div class="section-header">
+      <h2 class="section-title">My Enrolled Activities</h2>
+    </div>
+
+    <div class="enrolled-grid">
+      <mat-card class="enrolled-card" *ngFor="let activity of enrolledActivities">
+        <mat-card-content>
+          <div class="enrolled-content">
+            <div class="enrolled-icon">
+              <mat-icon [style.color]="activity.iconColor">{{ activity.icon }}</mat-icon>
+            </div>
+            <div class="enrolled-info">
+              <h4 class="enrolled-title">{{ activity.name }}</h4>
+              <p class="enrolled-date">{{ activity.date | date:'MMM dd, yyyy' }} at {{ activity.time }}</p>
+              <p class="enrolled-location">{{ activity.location }}</p>
+            </div>
+            <div class="enrolled-actions">
+              <button mat-icon-button (click)="viewActivityDetails(activity)" matTooltip="View Details">
+                <mat-icon>visibility</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="toggleEnrollment(activity)" matTooltip="Unenroll">
+                <mat-icon>cancel</mat-icon>
+              </button>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

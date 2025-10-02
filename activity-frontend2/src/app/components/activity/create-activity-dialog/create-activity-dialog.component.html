@@ -1,0 +1,113 @@
+<div class="create-activity-dialog">
+  <h2 mat-dialog-title>{{ data.activity ? 'Edit Activity' : 'Create New Activity' }}</h2>
+  
+  <mat-dialog-content>
+    <form [formGroup]="activityForm" class="activity-form">
+      <div class="form-row">
+        <mat-form-field class="full-width" appearance="outline">
+          <mat-label>Activity Name</mat-label>
+          <input matInput formControlName="name" placeholder="Enter activity name">
+          <mat-error *ngIf="activityForm.get('name')?.hasError('required')">
+            Activity name is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field class="full-width" appearance="outline">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description" rows="3" placeholder="Enter activity description"></textarea>
+          <mat-error *ngIf="activityForm.get('description')?.hasError('required')">
+            Description is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field class="half-width" appearance="outline">
+          <mat-label>Date</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="date" placeholder="Select date">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error *ngIf="activityForm.get('date')?.hasError('required')">
+            Date is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="half-width" appearance="outline">
+          <mat-label>Time</mat-label>
+          <input matInput formControlName="time" placeholder="e.g., 09:00 AM" maxlength="8">
+          <mat-hint>Format: HH:MM AM/PM</mat-hint>
+          <mat-error *ngIf="activityForm.get('time')?.hasError('required')">
+            Time is required
+          </mat-error>
+          <mat-error *ngIf="activityForm.get('time')?.hasError('pattern')">
+            Please use format: HH:MM AM/PM
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field class="full-width" appearance="outline">
+          <mat-label>Location</mat-label>
+          <input matInput formControlName="location" placeholder="Enter location">
+          <mat-error *ngIf="activityForm.get('location')?.hasError('required')">
+            Location is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field class="half-width" appearance="outline">
+          <mat-label>Max Participants</mat-label>
+          <input matInput formControlName="maxParticipants" type="number" min="1" placeholder="Enter max participants">
+          <mat-error *ngIf="activityForm.get('maxParticipants')?.hasError('required')">
+            Max participants is required
+          </mat-error>
+          <mat-error *ngIf="activityForm.get('maxParticipants')?.hasError('min')">
+            Must be at least 1
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="half-width" appearance="outline">
+          <mat-label>Activity Icon</mat-label>
+          <mat-select formControlName="icon">
+            <mat-option value="event">Event</mat-option>
+            <mat-option value="computer">Tech/Computer</mat-option>
+            <mat-option value="music_note">Music</mat-option>
+            <mat-option value="sports_soccer">Sports</mat-option>
+            <mat-option value="school">Education</mat-option>
+            <mat-option value="palette">Art</mat-option>
+            <mat-option value="lightbulb">Innovation</mat-option>
+            <mat-option value="psychology">AI/ML</mat-option>
+            <mat-option value="theater_comedy">Entertainment</mat-option>
+            <mat-option value="fitness_center">Fitness</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field class="full-width" appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            <mat-option value="upcoming">Upcoming</mat-option>
+            <mat-option value="ongoing">Ongoing</mat-option>
+            <mat-option value="completed">Completed</mat-option>
+            <mat-option value="cancelled">Cancelled</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="onSave()" [disabled]="!activityForm.valid || saving">
+      <span *ngIf="!saving">{{ data.activity ? 'Update Activity' : 'Create Activity' }}</span>
+      <span *ngIf="saving">
+        <mat-spinner diameter="20" style="display: inline-block; margin-right: 8px;"></mat-spinner>
+        Creating...
+      </span>
+    </button>
+  </mat-dialog-actions>
+</div>

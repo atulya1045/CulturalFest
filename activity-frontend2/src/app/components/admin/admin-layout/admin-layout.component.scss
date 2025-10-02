@@ -1,0 +1,152 @@
+// Admin Layout Styles
+.admin-layout-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+// Header Styles
+.admin-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      
+      .logo-icon {
+        font-size: 28px;
+        color: white;
+      }
+      
+      .app-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: white;
+        letter-spacing: -0.5px;
+      }
+    }
+    
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      
+      .user-info {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 14px;
+        font-weight: 500;
+      }
+      
+      .user-menu-button {
+        color: white;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          background: rgba(255, 255, 255, 0.1);
+          transform: scale(1.05);
+        }
+      }
+    }
+  }
+}
+
+// Main Content
+.main-content {
+  flex: 1;
+  margin-top: 64px;
+  
+  .sidenav-container {
+    height: calc(100vh - 64px);
+    
+    .sidenav {
+      width: 280px;
+      background: white;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+      
+      .nav-menu {
+        padding: 24px 16px;
+        
+        .nav-item {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          width: 100%;
+          padding: 16px 20px;
+          margin-bottom: 8px;
+          border-radius: 12px;
+          text-align: left;
+          justify-content: flex-start;
+          font-size: 16px;
+          font-weight: 500;
+          color: #64748b;
+          transition: all 0.3s ease;
+          text-decoration: none;
+          
+          mat-icon {
+            font-size: 24px;
+            width: 24px;
+            height: 24px;
+          }
+          
+          &:hover {
+            background: #f1f5f9;
+            color: #475569;
+            transform: translateX(4px);
+          }
+          
+          &.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            
+            mat-icon {
+              color: white;
+            }
+          }
+        }
+      }
+    }
+    
+    .content-area {
+      background: #f8fafc;
+      overflow-y: auto;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .sidenav-container .sidenav {
+    width: 240px;
+  }
+  
+  .admin-header .header-content {
+    .logo-section .app-title {
+      font-size: 16px;
+    }
+    
+    .nav-actions .user-info {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .content-area {
+    padding: 16px !important;
+  }
+}

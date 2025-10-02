@@ -1,0 +1,231 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* FontAwesome will be imported via angular.json */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+// GLOBAL FIX: Make ALL dropdowns completely solid with no transparency
+.cdk-overlay-pane {
+  z-index: 99999 !important;
+  
+  .mat-select-panel {
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4) !important;
+    border: 3px solid #e2e8f0 !important;
+    max-height: 350px !important;
+    backdrop-filter: none !important;
+    position: relative !important;
+    z-index: 100000 !important;
+    opacity: 1 !important;
+  }
+
+  .mat-option {
+    background: #ffffff !important;
+    color: #1e293b !important;
+    font-weight: 600 !important;
+    padding: 18px 24px !important;
+    min-height: 60px !important;
+    display: flex !important;
+    align-items: center !important;
+    border-bottom: 2px solid #f1f5f9 !important;
+    opacity: 1 !important;
+
+    &:hover {
+      background: #f8fafc !important;
+      color: #1e293b !important;
+      opacity: 1 !important;
+    }
+
+    &.mat-selected {
+      background: #667eea !important;
+      color: #ffffff !important;
+      font-weight: 700 !important;
+      opacity: 1 !important;
+    }
+
+    &.mat-active {
+      background: #e2e8f0 !important;
+      color: #1e293b !important;
+      opacity: 1 !important;
+    }
+
+    &:last-child {
+      border-bottom: none !important;
+    }
+
+    .mat-icon {
+      margin-right: 12px !important;
+      color: inherit !important;
+      vertical-align: middle !important;
+      font-size: 22px !important;
+      width: 22px !important;
+      height: 22px !important;
+    }
+  }
+}
+
+// Ensure overlay has maximum z-index and solid background
+.cdk-overlay-container {
+  z-index: 99999 !important;
+}
+
+.cdk-overlay-backdrop {
+  background: rgba(0, 0, 0, 0.6) !important;
+  z-index: 99998 !important;
+}
+
+// Additional fixes for all select panels
+.mat-select-panel-wrap {
+  z-index: 100000 !important;
+}
+
+.mat-select-panel {
+  background: #ffffff !important;
+  opacity: 1 !important;
+}
+
+// Fix for datepicker dropdowns too
+.mat-datepicker-popup {
+  z-index: 100001 !important;
+  
+  .mat-calendar {
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4) !important;
+    border: 2px solid #e2e8f0 !important;
+  }
+}
+
+// Fix for autocomplete dropdowns
+.mat-autocomplete-panel {
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4) !important;
+  border: 2px solid #e2e8f0 !important;
+  z-index: 100000 !important;
+  
+  .mat-option {
+    background: #ffffff !important;
+    opacity: 1 !important;
+  }
+}
+
+// Fix for menu dropdowns
+.mat-menu-panel {
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4) !important;
+  border: 2px solid #e2e8f0 !important;
+}
+
+// Fix for dialog overlays
+.mat-dialog-container {
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  max-height: 90vh !important;
+  max-width: 95vw !important;
+  color: #1e293b !important;
+}
+
+.cdk-overlay-backdrop.cdk-overlay-backdrop-showing {
+  background: transparent !important;
+}
+
+// Ensure dialog content is properly styled
+.mat-dialog-content {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-height: none !important;
+}
+
+.mat-dialog-actions {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Fix for Datepicker */
+.mat-datepicker-popup {
+  background: white !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+  z-index: 10002 !important;
+}
+
+.mat-calendar {
+  background: white !important;
+  color: #1e293b !important;
+}
+
+.mat-calendar-header {
+  background: #f8fafc !important;
+  color: #1e293b !important;
+}
+
+.mat-calendar-body-cell-content {
+  color: #1e293b !important;
+}
+
+.mat-calendar-body-selected {
+  background: #667eea !important;
+  color: white !important;
+}
+
+.mat-calendar-body-today:not(.mat-calendar-body-selected) {
+  border-color: #667eea !important;
+}
+
+/* Admin Activity Dialog Styling */
+.admin-activity-dialog {
+  .mat-dialog-container {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+}
+
+.admin-activity-dialog .view-activity-dialog {
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+}
+
+/* Global Dropdown Fix */
+.mat-select-panel {
+  background: white !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+  z-index: 10001 !important;
+  max-height: 300px !important;
+}
+
+.mat-option {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 12px 16px !important;
+  font-size: 14px !important;
+  
+  &:hover {
+    background: #f1f5f9 !important;
+  }
+  
+  &.mat-selected {
+    background: rgba(102, 126, 234, 0.1) !important;
+    color: #667eea !important;
+  }
+}
+
+// Custom dialog container class
+.custom-dialog-container {
+  .mat-dialog-container {
+    background: #ffffff !important;
+    border-radius: 16px !important;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4) !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    position: relative !important;
+  }
+}

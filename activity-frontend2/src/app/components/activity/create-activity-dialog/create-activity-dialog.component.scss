@@ -1,0 +1,80 @@
+.create-activity-dialog {
+  min-width: 500px;
+  max-width: 600px;
+
+  h2 {
+    margin: 0 0 20px 0;
+    color: #1e293b;
+    font-weight: 600;
+  }
+}
+
+.activity-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .form-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+
+    .full-width {
+      flex: 1;
+    }
+
+    .half-width {
+      flex: 0.5;
+    }
+  }
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+}
+
+mat-dialog-actions {
+  padding: 20px 0 0 0;
+  margin: 0;
+
+  button {
+    margin-left: 8px;
+
+    &[color="primary"] {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-weight: 600;
+
+      &:hover:not([disabled]) {
+        background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+      }
+
+      &[disabled] {
+        background: #e2e8f0;
+        color: #94a3b8;
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 600px) {
+  .create-activity-dialog {
+    min-width: 90vw;
+  }
+
+  .form-row {
+    flex-direction: column;
+
+    .half-width {
+      flex: 1;
+    }
+  }
+}

@@ -1,0 +1,639 @@
+// User Dashboard Styles
+.user-dashboard-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 0;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 40% 60%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+}
+
+// Header Styles
+.dashboard-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+
+  .header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .user-info {
+        font-size: 16px;
+        font-weight: 600;
+        color: #1e293b;
+      }
+
+      button {
+        color: #64748b;
+        
+        &:hover {
+          color: #667eea;
+          background: rgba(102, 126, 234, 0.1);
+        }
+      }
+    }
+  }
+}
+
+// Stats Section
+.stats-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  position: relative;
+  z-index: 1;
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .stat-content {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        .stat-icon {
+          width: 48px;
+          height: 48px;
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          mat-icon {
+            font-size: 24px;
+            width: 24px;
+            height: 24px;
+            color: white;
+          }
+
+          &.enrolled {
+            background: linear-gradient(135deg, #10b981, #059669);
+          }
+
+          &.available {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+          }
+
+          &.completed {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+          }
+        }
+
+        .stat-info {
+          .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0;
+            color: #1e293b;
+          }
+
+          .stat-label {
+            font-size: 14px;
+            color: #64748b;
+            margin: 4px 0 0 0;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Activities Section
+.activities-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 40px 24px;
+  position: relative;
+  z-index: 1;
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+      margin: 0;
+    }
+
+    .filters {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+
+      .search-field {
+        width: 300px;
+
+        ::ng-deep .mat-form-field-wrapper {
+          background: rgba(255, 255, 255, 0.9);
+          border-radius: 12px;
+        }
+      }
+
+      .status-filter {
+        width: 200px;
+
+        ::ng-deep .mat-form-field-wrapper {
+          background: rgba(255, 255, 255, 0.9);
+          border-radius: 12px;
+        }
+      }
+    }
+  }
+
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+
+    .activity-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+      overflow: hidden;
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 20px 0 20px;
+
+        .activity-icon {
+          width: 48px;
+          height: 48px;
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: rgba(102, 126, 234, 0.1);
+
+          mat-icon {
+            font-size: 24px;
+            width: 24px;
+            height: 24px;
+          }
+        }
+
+        .activity-status {
+          mat-chip {
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 20px;
+
+            &.status-upcoming {
+              background: #dbeafe;
+              color: #1d4ed8;
+            }
+
+            &.status-ongoing {
+              background: #dcfce7;
+              color: #16a34a;
+            }
+
+            &.status-completed {
+              background: #f3e8ff;
+              color: #7c3aed;
+            }
+
+            &.status-cancelled {
+              background: #fee2e2;
+              color: #dc2626;
+            }
+          }
+        }
+      }
+
+      .card-content {
+        padding: 20px;
+
+        .activity-title {
+          font-size: 18px;
+          font-weight: 600;
+          color: #1e293b;
+          margin: 0 0 8px 0;
+        }
+
+        .activity-description {
+          font-size: 14px;
+          color: #64748b;
+          line-height: 1.5;
+          margin: 0 0 16px 0;
+        }
+
+        .activity-details {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          margin-bottom: 16px;
+
+          .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            .detail-icon {
+              font-size: 16px;
+              width: 16px;
+              height: 16px;
+              color: #64748b;
+            }
+
+            .detail-text {
+              font-size: 14px;
+              color: #64748b;
+            }
+          }
+        }
+
+        .enrollment-progress {
+          margin-bottom: 16px;
+
+          .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+
+            .progress-label {
+              font-size: 12px;
+              font-weight: 600;
+              color: #64748b;
+            }
+
+            .spots-left {
+              font-size: 12px;
+              color: #64748b;
+            }
+          }
+
+          mat-progress-bar {
+            height: 8px;
+            border-radius: 4px;
+
+            &.progress-low ::ng-deep .mat-progress-bar-fill::after {
+              background: #10b981;
+            }
+
+            &.progress-medium ::ng-deep .mat-progress-bar-fill::after {
+              background: #f59e0b;
+            }
+
+            &.progress-high ::ng-deep .mat-progress-bar-fill::after {
+              background: #ef4444;
+            }
+
+            &.progress-full ::ng-deep .mat-progress-bar-fill::after {
+              background: #dc2626;
+            }
+          }
+        }
+
+        .card-actions {
+          display: flex;
+          gap: 12px;
+          align-items: center;
+          padding-top: 16px;
+          margin-top: 16px;
+          border-top: 1px solid #f1f5f9;
+
+          button {
+            font-weight: 500;
+            min-height: 40px;
+            padding: 8px 16px;
+            flex: 1;
+
+            mat-icon {
+              margin-right: 8px;
+              font-size: 18px;
+              width: 18px;
+              height: 18px;
+            }
+
+            &[color="primary"] {
+              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+              color: white;
+
+              &:hover {
+                background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+                transform: translateY(-1px);
+                box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+              }
+            }
+
+            &[color="warn"] {
+              background: #dc2626;
+              color: white;
+
+              &:hover {
+                background: #b91c1c;
+                transform: translateY(-1px);
+                box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+              }
+            }
+
+            &:disabled {
+              background: #e5e7eb;
+              color: #9ca3af;
+            }
+          }
+
+          .enroll-button {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+            color: white !important;
+            font-weight: 600 !important;
+            border: none !important;
+            
+            &:hover:not(:disabled) {
+              background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+              transform: translateY(-1px);
+              box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            }
+            
+            &[color="warn"] {
+              background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+              
+              &:hover:not(:disabled) {
+                background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+                box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+              }
+            }
+            
+            &:disabled {
+              background: #9ca3af !important;
+              color: #6b7280 !important;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: white;
+
+    .empty-content {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 40px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .empty-icon {
+      font-size: 64px;
+      width: 64px;
+      height: 64px;
+      opacity: 0.6;
+      margin-bottom: 16px;
+    }
+
+    .empty-title {
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0 0 8px 0;
+    }
+
+    .empty-message {
+      font-size: 16px;
+      opacity: 0.8;
+      margin: 0 0 24px 0;
+    }
+
+    .empty-actions {
+      button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        font-weight: 600;
+        padding: 12px 24px;
+        border-radius: 8px;
+        border: none;
+        transition: all 0.3s ease;
+
+        &:hover:not(:disabled) {
+          background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+          transform: translateY(-2px);
+          box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        &:disabled {
+          background: #9ca3af;
+          color: #6b7280;
+          cursor: not-allowed;
+        }
+
+        mat-icon {
+          margin-right: 8px;
+          font-size: 18px;
+          width: 18px;
+          height: 18px;
+        }
+      }
+    }
+  }
+
+  .loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    color: white;
+
+    .loading-text {
+      margin-top: 16px;
+      font-size: 16px;
+      opacity: 0.8;
+    }
+  }
+}
+
+// Enrolled Section
+.enrolled-section {
+  max-width: 1200px;
+  margin: 0 auto 40px auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+
+  .section-header {
+    margin-bottom: 32px;
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+      margin: 0;
+    }
+  }
+
+  .enrolled-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+
+    .enrolled-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .enrolled-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px;
+
+        .enrolled-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: #1e293b;
+          margin: 0;
+        }
+
+        .enrolled-actions {
+          display: flex;
+          gap: 8px;
+        }
+      }
+
+      .enrolled-details {
+        padding: 0 16px 16px 16px;
+
+        .enrolled-date {
+          font-size: 14px;
+          color: #64748b;
+          margin: 0;
+        }
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .dashboard-header .header-content {
+    padding: 12px 16px;
+    
+    .nav-actions {
+      gap: 12px;
+      
+      .user-info {
+        font-size: 14px;
+      }
+    }
+  }
+
+  .stats-section {
+    padding: 24px 16px;
+    
+    .stats-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+
+  .activities-section {
+    padding: 0 16px 32px 16px;
+    
+    .section-header {
+      flex-direction: column;
+      gap: 16px;
+      align-items: stretch;
+      
+      .filters {
+        flex-direction: column;
+        gap: 12px;
+        
+        .search-field,
+        .status-filter {
+          width: 100%;
+        }
+      }
+    }
+    
+    .activities-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+
+  .enrolled-section {
+    padding: 0 16px;
+    
+    .enrolled-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+}
+
+// Dialog Styling for User Dashboard
+::ng-deep .user-activity-dialog {
+  .mat-dialog-container {
+    padding: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    max-width: 85vw !important;
+    max-height: 85vh !important;
+    width: 85vw !important;
+    height: 85vh !important;
+  }
+}
